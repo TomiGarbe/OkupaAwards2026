@@ -63,7 +63,10 @@ function renderNomineeMedia(nominee) {
   const imgClass = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
 
   if (nominee.image) {
-    return `<img src="${nominee.image}" alt="${nominee.name}" loading="lazy" class="${imgClass}" ${imgFallbackAttr(nominee.name)} />`;
+    // Con imageBg la foto se ve entera (ej: cajas de juegos) sobre ese color de fondo
+    const fit = nominee.imageBg ? imgClass.replace("object-cover", "object-contain") : imgClass;
+    const style = `style="${nominee.imageBg ? `background:${nominee.imageBg};` : ""}${nominee.imagePosition ? `object-position:${nominee.imagePosition};` : ""}"`;
+    return `<img src="${nominee.image}" alt="${nominee.name}" loading="lazy" class="${fit}" ${style} ${imgFallbackAttr(nominee.name)} />`;
   }
 
   const profiles = getNomineeProfiles(nominee);
@@ -304,7 +307,7 @@ function renderCategories() {
             <!-- Imagen del Nominado -->
             <div class="relative w-full aspect-video sm:aspect-square rounded-xl overflow-hidden mb-3 border border-white/10 card-image-wrapper transition-all duration-300">
               ${renderNomineeMedia(nominee)}
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              ${nominee.imageBg ? "" : `<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>`}
               
               ${nominee.subtitle ? `
               <div class="absolute bottom-2 left-2 right-2">

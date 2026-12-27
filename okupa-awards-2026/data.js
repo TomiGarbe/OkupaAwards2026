@@ -41,6 +41,8 @@ const OKUPA_DATA = {
   // En cada opción, subtitle (etiqueta sobre la foto) y desc (texto) son opcionales.
   // Cada nominado puede mostrar su foto de 3 formas (en este orden de prioridad):
   //   1. image: "assets/nominados/mi-foto.jpg"   -> una foto nueva subida a esa carpeta (o una URL)
+  //      imageBg: "#ffffff" (opcional)           -> muestra la foto entera, sin recortar, sobre ese color de fondo
+  //      imagePosition: "top" (opcional)         -> qué parte de la foto priorizar si se recorta en el celular
   //   2. profiles: ["joaquin_darsie"]             -> usa la foto de perfil de ese integrante
   //      profiles: ["agus_id", "lauti_id"]        -> si son varios, arma un collage con sus fotos
   //   3. sin image ni profiles                    -> muestra las iniciales del nominado
@@ -112,10 +114,10 @@ const OKUPA_DATA = {
       badgeColor: "gold",
       description: "El juego que más disfrutamos en las juntadas.",
       nominees: [
-        { id: "juego_munchkin", name: "Munchkin" },
-        { id: "juego_magical_athlete", name: "Magical Athlete" },
-        { id: "juego_monkey_palace", name: "Monkey Palace" },
-        { id: "juego_nunatak", name: "Nunatak" }
+        { id: "juego_munchkin", name: "Munchkin", image: "assets/nominados/munchkin.webp", imageBg: "#3a2f1a" },
+        { id: "juego_magical_athlete", name: "Magical Athlete", image: "assets/nominados/magical_athlete.jpg", imageBg: "#ffd32f" },
+        { id: "juego_monkey_palace", name: "Monkey Palace", image: "assets/nominados/monkey_palace.jpg", imagePosition: "top" },
+        { id: "juego_nunatak", name: "Nunatak", image: "assets/nominados/nunatak.jpg", imageBg: "#ffffff" }
       ]
     },
     {
