@@ -39,6 +39,8 @@ const OKUPA_DATA = {
   // type: "terna" (premio principal) o "mencion" (mención honorífica)
   // nominees: TODOS_LOS_OKUPAS para votar a cualquiera de los 8, o una lista propia de opciones.
   // En cada opción, subtitle (etiqueta sobre la foto) y desc (texto) son opcionales.
+  // split (opcional): parte la imagen en diagonal, con la foto de un lado y del otro los emojis
+  // sobre el fondo bg (cualquier color o degradado CSS).
   // Cada nominado puede mostrar su foto de 3 formas (en este orden de prioridad):
   //   1. image: "assets/nominados/mi-foto.jpg"   -> una foto nueva subida a esa carpeta (o una URL)
   //      imageBg: "#ffffff" (opcional)           -> muestra la foto entera, sin recortar, sobre ese color de fondo
@@ -83,9 +85,9 @@ const OKUPA_DATA = {
       badgeColor: "gold",
       description: "La pareja que el grupo más bancó este año.",
       nominees: [
-        { id: "shippeo_garbe_pato", name: "Garbe / Pato", profiles: ["tomas_garbellotto"] },
-        { id: "shippeo_nacho_altamira", name: "Nacho / Altamira", profiles: ["nacho_pages"] },
-        { id: "shippeo_joaco_espanolita", name: "Joaco / La Españolita", profiles: ["joaquin_darsie"] }
+        { id: "shippeo_garbe_pato", name: "Garbe / Pato", profiles: ["tomas_garbellotto"], split: { emojis: ["🦆"], bg: "linear-gradient(160deg, #7fd1c7, #1f6f78)" } },
+        { id: "shippeo_nacho_altamira", name: "Nacho / Altamira", profiles: ["nacho_pages"], split: { emojis: ["⬆️", "👀"], bg: "linear-gradient(160deg, #ffb36b, #7a3b8f)" } },
+        { id: "shippeo_joaco_espanolita", name: "Joaco / La Españolita", profiles: ["joaquin_darsie"], split: { bg: "linear-gradient(#c60b1e 25%, #ffc400 25% 75%, #c60b1e 75%)" } } // bandera de España
       ]
     },
     {

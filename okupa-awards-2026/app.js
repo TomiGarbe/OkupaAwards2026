@@ -62,6 +62,8 @@ function getNomineeProfiles(nominee) {
 function renderNomineeMedia(nominee) {
   const imgClass = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
 
+  if (nominee.split) return renderSplitMedia(nominee);
+
   if (nominee.image) {
     // Con imageBg la foto se ve entera (ej: cajas de juegos) sobre ese color de fondo
     const fit = nominee.imageBg ? imgClass.replace("object-cover", "object-contain") : imgClass;
@@ -86,6 +88,25 @@ function renderNomineeMedia(nominee) {
   }
 
   return `<img src="${initialsAvatar(nominee.subtitle || nominee.name)}" alt="${nominee.name}" class="${imgClass}" />`;
+}
+
+// Imagen partida en diagonal: a la izquierda la foto, a la derecha los emojis sobre un fondo.
+function renderSplitMedia(nominee) {
+  const profile = getNomineeProfiles(nominee)[0];
+  const src = nominee.image || (profile && profile.avatar) || initialsAvatar(nominee.name);
+  const alt = profile ? profile.name : nominee.name;
+  const emojis = nominee.split.emojis || [];
+  const emojiSize = emojis.length > 1 ? "text-4xl sm:text-6xl" : "text-6xl sm:text-8xl";
+  return `<div class="relative w-full h-full transition-transform duration-500 group-hover:scale-105" style="background:#d4af37">
+    <div aria-hidden="true" class="absolute inset-0" style="background:${nominee.split.bg};clip-path:polygon(63% 0,100% 0,100% 100%,39% 100%)">
+      <div class="absolute inset-y-0 right-0 w-[47%] flex flex-col items-center justify-center gap-1 sm:gap-3 leading-none ${emojiSize}" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))">
+        ${emojis.map(e => `<span>${e}</span>`).join("")}
+      </div>
+    </div>
+    <div class="absolute inset-y-0 left-0 w-[62%]" style="clip-path:polygon(0 0,100% 0,61.3% 100%,0 100%)">
+      <img src="${src}" alt="${alt}" loading="lazy" class="w-full h-full object-cover object-[50%_40%]" ${imgFallbackAttr(alt)} />
+    </div>
+  </div>`;
 }
 
 // Inicialización cuando el DOM esté listo
@@ -307,7 +328,7 @@ function renderCategories() {
             <!-- Imagen del Nominado -->
             <div class="relative w-full aspect-video sm:aspect-square rounded-xl overflow-hidden mb-3 border border-white/10 card-image-wrapper transition-all duration-300">
               ${renderNomineeMedia(nominee)}
-              ${nominee.imageBg ? "" : `<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>`}
+              ${nominee.imageBg || nominee.split ? "" : `<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>`}
               
               ${nominee.subtitle ? `
               <div class="absolute bottom-2 left-2 right-2">
